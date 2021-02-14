@@ -8,6 +8,20 @@ $ cd link/
 $ cargo build --release
 $ cp target/release/link ~/bin # if you wish to copy link to a folder in PATH
 ```
+### Prerequisites for generating links
+For cross compiling links targeting Windows x86_64, mingw64 and mingw64 binutils are required. Please follow the relevant instructions for your preferred Linux distribution.
+
+Install the x86_64-pc-windows-gnu target with the following rustup command.
+```
+$ rustup target add x86_64-pc-windows-gnu
+```
+Ensure the cargo config has the following for the x86_64-pc-windows-gnu target.
+```
+$ cat ~/.cargo/config
+[target.x86_64-pc-windows-gnu]
+linker = "/usr/bin/x86_64-w64-mingw32-gcc"
+ar = "/usr/$ARCH-w64-mingw32/bin/ar
+```
 
 ## Usage
 ### Starting link 
