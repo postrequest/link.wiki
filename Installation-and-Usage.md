@@ -7,8 +7,8 @@ $ cd link/
 $ ./kali-install.sh
 ```
 #### Notes
-- All links take a long time to generate on the first compilation, but will be much quicker on subsequent generation.
-- Building MacOS links relies on the [osxcross](https://github.com/tpoechtrager/osxcross) toolchain. When generating the first osx link, link will clone and build osxcross locally. This takes a lot of time, but is only required once.
+- All links take a long time to generate on the first time, but will be much quicker on subsequent generation.
+- Building MacOS links relies on the [osxcross](https://github.com/tpoechtrager/osxcross) toolchain. When generating the first MacOS link, link will clone and build osxcross locally. This takes a lot of time, but is only required once.
 
 #### Offline
 If you require link to work **offline**, ensure that you have generated links for all targets and installed SharpCollection (if required).
