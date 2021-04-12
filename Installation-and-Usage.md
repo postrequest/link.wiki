@@ -1,26 +1,37 @@
-## Installation
-Rust is required to build link, it can be installed [here](https://www.rust-lang.org/tools/install).
-
-Once rust is installed, link can be built with the following commands:
+# Installation
+## Kali Linux
+Made simple with the install script, link can be built with the following commands:
 ```
 $ git clone https://github.com/postrequest/link
 $ cd link/
-$ cargo build --release
-$ cp target/release/link ~/bin # if you wish to copy link to a folder in PATH
+$ ./kali-install.sh
 ```
-### Prerequisites for generating links
-For cross compiling links targeting Windows x86_64, mingw64 and mingw64 binutils are required. Please follow the relevant instructions for your preferred Linux distribution.
+#### Notes
+- All links take a long time to generate on the first compilation, but will be much quicker on subsequent generation.
+- Building MacOS links relies on the [osxcross](https://github.com/tpoechtrager/osxcross) toolchain. When generating the first osx link, link will clone and build osxcross locally. This takes a lot of time, but is only required once.
 
-Install the x86_64-pc-windows-gnu target with the following rustup command.
+#### Offline
+If you require link to work **offline**, ensure that you have generated links for all targets and installed SharpCollection (if required).
+This can be done by generating links and running sharp init like so:
 ```
-$ rustup target add x86_64-pc-windows-gnu
-```
-Ensure the cargo config has the following for the x86_64-pc-windows-gnu target.
-```
-$ cat ~/.cargo/config
-[target.x86_64-pc-windows-gnu]
-linker = "/usr/bin/x86_64-w64-mingw32-gcc"
-ar = "/usr/x86_64-w64-mingw32/bin/ar
+🔗 > generate 192.168.1.1:8443
+please wait...                                                                                                                                             
+link successfully built
+output: link.exe
+output: link.dll
+output: link.bin
+🔗 > generate-osx 192.168.1.1:8443
+please wait...
+link successfully built
+output: link
+🔗 > generate-linux 192.168.1.1:8443
+please wait...
+link successfully built
+output: link
+🔗 > sharp init
+download SharpCollection
+downloaded
+🔗 > 
 ```
 
 ## Usage
